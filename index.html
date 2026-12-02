@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheesecuit — Cheese Meets Biscuit, A Delightful Treat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Animated Background Blobs -->
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-blob blob-1"></span>
+        <span class="ambient-blob blob-2"></span>
+        <span class="ambient-blob blob-3"></span>
+    </div>
+
+    <!-- iOS Welcome Modal Pop-Up -->
+    <div class="ios-modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <div class="ios-modal-sheet">
+            <div class="modal-confetti" aria-hidden="true">
+                <span>🧀</span><span>🍓</span><span>🍫</span><span>🍵</span><span>✨</span>
+            </div>
+            <div class="modal-badge-icon">🧀</div>
+            <span class="modal-pill-tag">✨ Cheesecuit Pre-Order</span>
+            <h2 id="welcomeTitle">Selamat Datang,<br>Selamat Berbelanja!</h2>
+            <p class="modal-desc">
+                Nikmati perpaduan krim keju lembut dan biskuit renyah dalam satu cup dingin. Bebas pilih dan campur berbagai varian rasa favoritmu!
+            </p>
+            <div class="modal-highlights">
+                <div class="modal-hl-chip">❄️ Disajikan Dingin</div>
+                <div class="modal-hl-chip">🎉 Paket Hemat Campur</div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="closeWelcomeBtn" class="ios-glass-btn ios-btn-primary modal-main-btn">
+                    Mulai Belanja Sekarang
+                </button>
+                <a href="#varian" id="exploreVarianBtn" class="ios-glass-btn ios-btn-secondary modal-sub-btn">
+                    Lihat Semua Varian
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. HEADER (iOS Frosted Glass & Segmented Pill Navbar) -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-badge">🧀</span>
+                <span>Cheesecuit</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+                <span class="nav-pill-indicator" id="navPillIndicator"></span>
+                <a href="#varian" class="nav-item active" data-section="varian">Varian</a>
+                <a href="#harga" class="nav-item" data-section="harga">Harga</a>
+                <a href="#cara-pesan" class="nav-item" data-section="cara-pesan">Cara pesan</a>
+                <a href="#keunggulan" class="nav-item" data-section="keunggulan">Kenapa Cheesecuit</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#pesan" class="ios-glass-btn nav-cta-ios">
+                    <span>Pesan</span>
+                    <span class="nav-cart-badge" id="navCartBadge">1</span>
+                </a>
+                <button id="themeToggle" class="ios-glass-icon-btn theme-btn" aria-label="Ganti Mode Terang/Gelap" title="Ganti Tema">
+                    🌙
+                </button>
+                <button class="ios-glass-icon-btn hamburger" id="hamburgerBtn" aria-label="Buka Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO DAN PEMESANAN INTERAKTIF -->
+    <section class="hero" id="pesan">
+        <div class="container hero-grid">
+            <!-- Kolom Kiri: Teks & Kotak Pemesanan Multi-Varian -->
+            <div class="hero-content reveal">
+                <div class="pill-tag glass-pill">✨ Cheese Meets Biscuit, A Delightful Treat • Pre-Order Batch Kecil</div>
+                <h1>Biskuit renyah, krim keju lembut, dalam satu cup.</h1>
+                <p class="hero-subtitle">
+                    Dessert dalam cup yang memadukan remahan biskuit dengan krim keju yang lembut dan creamy, disajikan dalam kondisi dingin untuk menemani aktivitas kuliah maupun santai Anda.
+                </p>
+
+                <!-- Kotak Pemesanan Interaktif (Multi-Varian) -->
+                <div class="order-box glass-surface" id="orderBox">
+                    <div class="order-header">
+                        <h3>Pesan Sekarang</h3>
+                        <span class="badge-cold">❄️ Disajikan Dingin</span>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label>Atur Jumlah Tiap Varian Rasa:</label>
+                            <button type="button" id="resetOrderBtn" class="ios-glass-btn ios-btn-xs" title="Reset ke 1 Original">Reset</button>
+                        </div>
+
+                        <div class="variant-qty-list" id="variantQtyList">
+                            <div class="variant-qty-item is-selected has-qty" 
+                                 data-id="original"
+                                 data-name="Original"
+                                 data-color="#D97706"
+                                 data-bg="#FEF3C7"
+                                 data-img="assets/images/orig.jpg">
+                                <div class="variant-qty-info" role="button" tabindex="0" aria-label="Lihat preview Original">
+                                    <img src="assets/images/orig.jpg" alt="Original" class="variant-mini-thumb">
+                                    <div class="variant-meta">
+                                        <span class="variant-title">Original</span>
+                                        <span class="variant-unit-price">Rp12.000</span>
+                                    </div>
+                                </div>
+                                <div class="qty-control qty-control-sm">
+                                    <button type="button" class="ios-qty-btn btn-var-minus" data-id="original" aria-label="Kurangi Original">−</button>
+                                    <span class="qty-display var-qty-val" id="qty-original">1</span>
+                                    <button type="button" class="ios-qty-btn btn-var-plus" data-id="original" aria-label="Tambah Original">+</button>
+                                </div>
+                            </div>
+                            <div class="variant-qty-item" 
+                                 data-id="choco"
+                                 data-name="Choco"
+                                 data-color="#5C3A21"
+                                 data-bg="#EFE5DC"
+                                 data-img="assets/images/choco.jpg">
+                                <div class="variant-qty-info" role="button" tabindex="0" aria-label="Lihat preview Choco">
+                                    <img src="assets/images/choco.jpg" alt="Choco" class="variant-mini-thumb">
+                                    <div class="variant-meta">
+                                        <span class="variant-title">Choco</span>
+                                        <span class="variant-unit-price">Rp12.000</span>
+                                    </div>
+                                </div>
+                                <div class="qty-control qty-control-sm">
+                                    <button type="button" class="ios-qty-btn btn-var-minus" data-id="choco" aria-label="Kurangi Choco">−</button>
+                                    <span class="qty-display var-qty-val" id="qty-choco">0</span>
+                                    <button type="button" class="ios-qty-btn btn-var-plus" data-id="choco" aria-label="Tambah Choco">+</button>
+                                </div>
+                            </div>
+                            <div class="variant-qty-item" 
+                                 data-id="strawberry"
+                                 data-name="Strawberry"
+                                 data-color="#E11D48"
+                                 data-bg="#FFE4E6"
+                                 data-img="assets/images/straw.jpg">
+                                <div class="variant-qty-info" role="button" tabindex="0" aria-label="Lihat preview Strawberry">
+                                    <img src="assets/images/straw.jpg" alt="Strawberry" class="variant-mini-thumb">
+                                    <div class="variant-meta">
+                                        <span class="variant-title">Strawberry</span>
+                                        <span class="variant-unit-price">Rp12.000</span>
+                                    </div>
+                                </div>
+                                <div class="qty-control qty-control-sm">
+                                    <button type="button" class="ios-qty-btn btn-var-minus" data-id="strawberry" aria-label="Kurangi Strawberry">−</button>
+                                    <span class="qty-display var-qty-val" id="qty-strawberry">0</span>
+                                    <button type="button" class="ios-qty-btn btn-var-plus" data-id="strawberry" aria-label="Tambah Strawberry">+</button>
+                                </div>
+                            </div>
+                            <div class="variant-qty-item" 
+                                 data-id="matcha"
+                                 data-name="Matcha"
+                                 data-color="#15803D"
+                                 data-bg="#DCFCE7"
+                                 data-img="assets/images/matcha.jpg">
+                                <div class="variant-qty-info" role="button" tabindex="0" aria-label="Lihat preview Matcha">
+                                    <img src="assets/images/matcha.jpg" alt="Matcha" class="variant-mini-thumb">
+                                    <div class="variant-meta">
+                                        <span class="variant-title">Matcha</span>
+                                        <span class="variant-unit-price">Rp12.000</span>
+                                    </div>
+                                </div>
+                                <div class="qty-control qty-control-sm">
+                                    <button type="button" class="ios-qty-btn btn-var-minus" data-id="matcha" aria-label="Kurangi Matcha">−</button>
+                                    <span class="qty-display var-qty-val" id="qty-matcha">0</span>
+                                    <button type="button" class="ios-qty-btn btn-var-plus" data-id="matcha" aria-label="Tambah Matcha">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-summary-card" id="orderSummaryCard">
+                        <div class="summary-breakdown" id="summaryBreakdown">
+                            <span class="summary-chip">1× Original</span>
+                        </div>
+                    </div>
+
+                    <div class="order-row">
+                        <div class="total-cups-box">
+                            <span class="price-label">Total Cup:</span>
+                            <div class="total-cups-val" id="totalCupsDisplay">1 cup</div>
+                        </div>
+
+                        <div class="price-summary">
+                            <span class="price-label">Total Harga:</span>
+                            <div class="total-price" id="totalPrice">Rp12.000</div>
+                            <span class="savings-badge" id="savingsBadge">Harga satuan Rp12.000/cup</span>
+                        </div>
+                    </div>
+
+                    <a href="#" id="waOrderBtn" target="_blank" class="ios-glass-btn btn-wa">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        Pesan lewat WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Preview Foto Produk Dinamis -->
+            <div class="hero-visual reveal">
+                <div class="product-showcase" id="showcaseCard">
+                    <div class="floating-badge" id="activeVariantBadge">Varian: Original</div>
+                    <div class="img-wrapper">
+                        <img src="assets/images/orig.jpg" alt="Cheesecuit" id="heroProductImg">
+                    </div>
+                    <div class="showcase-caption">
+                        <strong>Cheesecuit</strong>
+                        <span>Pekanbaru, Riau • Dibuat sesuai pesanan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VARIAN RASA -->
+    <section class="section" id="varian">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Empat Pilihan Rasa</span>
+                <h2>Varian Cheesecuit</h2>
+                <p>Susunan remahan biskuit sebagai dasar, krim keju sebagai lapisan utama, dan topping sesuai varian rasa.</p>
+            </div>
+
+            <div class="variants-grid">
+                <div class="variant-card glass-surface reveal" style="--accent: #D97706;">
+                    <div class="variant-img-box">
+                        <img src="assets/images/orig.jpg" alt="Cheesecuit Original" loading="lazy">
+                        <span class="price-pill">Rp12.000/cup</span>
+                    </div>
+                    <div class="variant-body">
+                        <h3>Cheesecuit Original</h3>
+                        <p class="variant-desc">Krim keju dengan remahan dan potongan biskuit cokelat, rasa gurih-manis yang klasik.</p>
+                        <div class="topping-info">
+                            <span>Topping:</span> Remahan & potongan biskuit cokelat
+                        </div>
+                        <button type="button" class="ios-glass-btn btn-select-variant" data-select-id="original">
+                            + Tambah rasa ini
+                        </button>
+                    </div>
+                </div>
+                <div class="variant-card glass-surface reveal" style="--accent: #5C3A21;">
+                    <div class="variant-img-box">
+                        <img src="assets/images/choco.jpg" alt="Cheesecuit Choco" loading="lazy">
+                        <span class="price-pill">Rp12.000/cup</span>
+                    </div>
+                    <div class="variant-body">
+                        <h3>Cheesecuit Choco</h3>
+                        <p class="variant-desc">Krim keju cokelat dengan remahan biskuit dan potongan cokelat untuk rasa yang lebih pekat.</p>
+                        <div class="topping-info">
+                            <span>Topping:</span> Remahan biskuit & potongan cokelat
+                        </div>
+                        <button type="button" class="ios-glass-btn btn-select-variant" data-select-id="choco">
+                            + Tambah rasa ini
+                        </button>
+                    </div>
+                </div>
+                <div class="variant-card glass-surface reveal" style="--accent: #E11D48;">
+                    <div class="variant-img-box">
+                        <img src="assets/images/straw.jpg" alt="Cheesecuit Strawberry" loading="lazy">
+                        <span class="price-pill">Rp12.000/cup</span>
+                    </div>
+                    <div class="variant-body">
+                        <h3>Cheesecuit Strawberry</h3>
+                        <p class="variant-desc">Krim keju stroberi dengan stroberi segar dan remahan stroberi sehingga rasanya manis dan sedikit asam.</p>
+                        <div class="topping-info">
+                            <span>Topping:</span> Stroberi segar & remahan stroberi
+                        </div>
+                        <button type="button" class="ios-glass-btn btn-select-variant" data-select-id="strawberry">
+                            + Tambah rasa ini
+                        </button>
+                    </div>
+                </div>
+                <div class="variant-card glass-surface reveal" style="--accent: #15803D;">
+                    <div class="variant-img-box">
+                        <img src="assets/images/matcha.jpg" alt="Cheesecuit Matcha" loading="lazy">
+                        <span class="price-pill">Rp12.000/cup</span>
+                    </div>
+                    <div class="variant-body">
+                        <h3>Cheesecuit Matcha</h3>
+                        <p class="variant-desc">Krim keju matcha dengan taburan matcha yang berasa khas dan sedikit earthy.</p>
+                        <div class="topping-info">
+                            <span>Topping:</span> Taburan bubuk matcha khas
+                        </div>
+                        <button type="button" class="ios-glass-btn btn-select-variant" data-select-id="matcha">
+                            + Tambah rasa ini
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. HARGA & PAKET HEMAT -->
+    <section class="section section-alt" id="harga">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Daftar Harga</span>
+                <h2>Harga & Paket Hemat</h2>
+                <p>Semua varian memiliki harga yang sama. Tersedia pilihan paket bebas campur rasa.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card glass-surface reveal">
+                    <span class="pkg-badge">Harga Mahasiswa</span>
+                    <h3>Satuan (1 Cup)</h3>
+                    <div class="pkg-price">Rp12.000</div>
+                    <p>Semua varian rasa (Original, Choco, Strawberry, Matcha)</p>
+                    <a href="#pesan" class="ios-glass-btn btn-pkg" data-qty="1">
+                        Pilih Paket Ini
+                    </a>
+                </div>
+                <div class="pricing-card glass-surface reveal featured">
+                    <span class="pkg-badge">Hemat Rp2.000</span>
+                    <h3>Paket 3 Cup</h3>
+                    <div class="pkg-price">Rp34.000</div>
+                    <p>Bebas pilih varian rasa sesuai selera</p>
+                    <a href="#pesan" class="ios-glass-btn btn-pkg" data-qty="3">
+                        Pilih Paket Ini
+                    </a>
+                </div>
+                <div class="pricing-card glass-surface reveal">
+                    <span class="pkg-badge">Hemat Rp5.000</span>
+                    <h3>Paket 5 Cup</h3>
+                    <div class="pkg-price">Rp55.000</div>
+                    <p>Bebas pilih varian rasa sesuai selera</p>
+                    <a href="#pesan" class="ios-glass-btn btn-pkg" data-qty="5">
+                        Pilih Paket Ini
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tabel Menu Ringkas -->
+            <div class="table-wrapper glass-surface reveal">
+                <table class="menu-table">
+                    <thead>
+                        <tr>
+                            <th>Menu</th>
+                            <th>Keterangan</th>
+                            <th>Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Cheesecuit Original</strong></td>
+                        <td>Krim keju dengan remahan dan potongan biskuit cokelat, rasa gurih-manis yang klasik.</td>
+                        <td><span class="table-price">Rp12.000/cup</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cheesecuit Choco</strong></td>
+                        <td>Krim keju cokelat dengan remahan biskuit dan potongan cokelat untuk rasa yang lebih pekat.</td>
+                        <td><span class="table-price">Rp12.000/cup</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cheesecuit Strawberry</strong></td>
+                        <td>Krim keju stroberi dengan stroberi segar dan remahan stroberi sehingga rasanya manis dan sedikit asam.</td>
+                        <td><span class="table-price">Rp12.000/cup</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cheesecuit Matcha</strong></td>
+                        <td>Krim keju matcha dengan taburan matcha yang berasa khas dan sedikit earthy.</td>
+                        <td><span class="table-price">Rp12.000/cup</span></td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>Paket 3 cup</strong></td>
+                        <td>Bebas pilih varian.</td>
+                        <td><span class="table-price">Rp34.000 (hemat Rp2.000)</span></td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>Paket 5 cup</strong></td>
+                        <td>Bebas pilih varian.</td>
+                        <td><span class="table-price">Rp55.000 (hemat Rp5.000)</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KENAPA CHEESECUIT (KEUNGGULAN) -->
+    <section class="section" id="keunggulan">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Keunggulan Produk</span>
+                <h2>Kenapa Cheesecuit?</h2>
+                <p>Dirancang khusus sebagai camilan manis praktis dan higienis untuk mahasiswa maupun masyarakat umum.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-surface reveal">
+                    <div class="feature-icon">🥄</div>
+                    <h3>Creamy dan renyah</h3>
+                    <p>Krim keju lembut berpadu dengan remahan biskuit.</p>
+                </div>
+                <div class="feature-card glass-surface reveal">
+                    <div class="feature-icon">🥡</div>
+                    <h3>Praktis dibawa</h3>
+                    <p>Kemasan tertutup dengan sendok sehingga mudah dinikmati di sela kuliah.</p>
+                </div>
+                <div class="feature-card glass-surface reveal">
+                    <div class="feature-icon">💸</div>
+                    <h3>Harga mahasiswa</h3>
+                    <p>Mulai Rp12.000 per cup dengan pilihan paket hemat.</p>
+                </div>
+                <div class="feature-card glass-surface reveal">
+                    <div class="feature-icon">❄️</div>
+                    <h3>Dibuat sesuai pesanan</h3>
+                    <p>Diproduksi dalam batch kecil agar kualitas dan kebersihan lebih terjaga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CARA PEMESANAN & PEMBAYARAN -->
+    <section class="section section-alt" id="cara-pesan">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Alur Pre-Order</span>
+                <h2>Cara Pemesanan & Pembayaran</h2>
+                <p>Pesan dalam empat langkah singkat. Mendukung pembayaran Tunai (Cash) maupun Digital (QRIS atau Transfer).</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card glass-surface reveal">
+                    <div class="step-number">1</div>
+                    <h3>Pilih Rasa & Jumlah</h3>
+                    <p>Atur jumlah cup untuk tiap varian rasa pada kotak pemesanan.</p>
+                </div>
+                <div class="step-card glass-surface reveal">
+                    <div class="step-number">2</div>
+                    <h3>Kirim Lewat WhatsApp</h3>
+                    <p>Kirim pesanan lewat WhatsApp; rincian varian dan harga terisi otomatis.</p>
+                </div>
+                <div class="step-card glass-surface reveal">
+                    <div class="step-number">3</div>
+                    <h3>Konfirmasi & Bayar</h3>
+                    <p>Konfirmasi pesanan, total, jadwal, dan cara bayar (tunai atau digital) bersama admin.</p>
+                </div>
+                <div class="step-card glass-surface reveal">
+                    <div class="step-number">4</div>
+                    <h3>Ambil atau Diantar</h3>
+                    <p>Ambil di kampus atau terima pesanan sesuai jadwal pre-order.</p>
+                </div>
+            </div>
+
+            <div class="payment-banner glass-surface reveal">
+                <div class="payment-item">
+                    <strong>💵 Pembayaran Tunai (Cash)</strong>
+                    <span>Konsumen membayar langsung menggunakan uang tunai saat pesanan diambil atau diterima.</span>
+                </div>
+                <div class="payment-divider"></div>
+                <div class="payment-item payment-qris-box">
+                    <div class="payment-qris-text">
+                        <strong>📱 Pembayaran Digital (QRIS / Transfer)</strong>
+                        <span>Konsumen membayar melalui kode QRIS atau transfer ke rekening kelompok sesuai konfirmasi pesanan.</span>
+                    </div>
+                    <img src="assets/images/qris.jpg" alt="Kode QRIS pembayaran Cheesecuit atas nama Zallfa" class="qris-img" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-badge">🧀</span>
+                    <span>Cheesecuit</span>
+                </div>
+                <p class="footer-tagline">"Cheese Meets Biscuit, A Delightful Treat"</p>
+                <p class="footer-loc">📍 Pekanbaru, Riau • Dibuat sesuai pesanan</p>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Hubungi & Ikuti Kami</h4>
+                <ul>
+                    <li>📱 WhatsApp: <a href="https://wa.me/6281383034367" target="_blank">0813-8303-4367</a></li>
+                    <li>📸 Instagram: <a href="#">@cheesecuit</a></li>
+                    <li>🎵 TikTok: <a href="#">@cheesecuit</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-academic">
+                <h4>Informasi Proyek</h4>
+                <p>Tugas Mata Kuliah: <strong>IT Entrepreneurship</strong></p>
+                <p>Program Studi Sistem Informasi, Fakultas Sains dan Teknologi</p>
+                <p><strong>UIN Sultan Syarif Kasim Riau (TP 2026)</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cheesecuit — Kelompok IT Entrepreneurship Sistem Informasi UIN Suska Riau.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Quick Order Dock (Mobile & Scroll Convenience) -->
+    <div class="ios-floating-dock" id="floatingDock">
+        <div class="dock-info">
+            <span class="dock-cups" id="dockCups">1 cup</span>
+            <strong class="dock-price" id="dockPrice">Rp12.000</strong>
+        </div>
+        <a href="#pesan" class="ios-glass-btn dock-btn">Atur Pesanan ↑</a>
+    </div>
+
+    <script>
+        const WA_NUMBER = "6281383034367";
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
